@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import {
   Ambulance,
   Phone,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 
 export default function GauAmbulancePage() {
+  const router = useRouter();
   return (
     <main className="bg-[#f8f6ef] overflow-hidden">
 
@@ -53,11 +55,17 @@ export default function GauAmbulancePage() {
           {/* Buttons */}
           <div className="flex flex-wrap justify-center gap-5 mt-10">
 
-            <button className="bg-[#ffb300] hover:bg-[#f59e0b] transition px-8 py-4 rounded-full text-white font-bold text-lg shadow-xl">
+            <button
+              onClick={() => window.open("tel:+919211472800", "_self")}
+              className="bg-[#ffb300] hover:bg-[#f59e0b] transition px-8 py-4 rounded-full text-white font-bold text-lg shadow-xl"
+            >
               Call Ambulance
             </button>
 
-            <button className="border border-white text-white hover:bg-white hover:text-black transition px-8 py-4 rounded-full font-bold text-lg">
+            <button
+              onClick={() => router.push("/donations/amount")}
+              className="border border-white text-white hover:bg-white hover:text-black transition px-8 py-4 rounded-full font-bold text-lg"
+            >
               Donate Now
             </button>
           </div>
@@ -231,7 +239,10 @@ export default function GauAmbulancePage() {
             Your support helps us rescue and protect injured cows every day.
           </p>
 
-          <button className="mt-10 bg-[#ffb300] hover:bg-[#f59e0b] transition px-10 py-5 rounded-full text-white font-bold text-xl shadow-2xl">
+          <button
+            onClick={() => router.push("/donations/amount")}
+            className="mt-10 bg-[#ffb300] hover:bg-[#f59e0b] transition px-10 py-5 rounded-full text-white font-bold text-xl shadow-2xl"
+          >
             Donate For Gau Ambulance
           </button>
         </div>

@@ -8,12 +8,15 @@ import { useRouter } from "next/navigation";
 
 export default function DonationPage() {
   const router = useRouter();
-  const [showDonationFlow, setShowDonationFlow] = useState(false);
+  const [showDonationFlow] = useState(false);
   const [selectedAmount, setSelectedAmount] = useState("500");
   const [donationStep, setDonationStep] = useState<1 | 2 | 3>(1);
 
   const openDonationFlow = () => {
     router.push("/donations/amount");
+  };
+  const openLoginModal = () => {
+    window.dispatchEvent(new Event("open-auth-register"));
   };
 
   return (
@@ -281,7 +284,10 @@ export default function DonationPage() {
                       in our privacy policy.
                     </div>
                     <div className="px-4 pb-4">
-                      <button className="w-full bg-[#6f49b5] hover:bg-[#5d3ca0] text-white py-3 text-lg font-semibold transition">
+                      <button
+                        onClick={() => alert("Payment gateway will be connected soon.")}
+                        className="w-full bg-[#6f49b5] hover:bg-[#5d3ca0] text-white py-3 text-lg font-semibold transition"
+                      >
                         Proceed to Payment
                       </button>
                     </div>
@@ -299,7 +305,7 @@ export default function DonationPage() {
               )}
 
               <div className="mt-5 rounded-sm bg-[#0f7f72] px-4 py-2 text-sm text-white">
-                Returning donor? <button className="underline underline-offset-2">Click here to login</button>
+                Returning donor? <button onClick={openLoginModal} className="underline underline-offset-2">Click here to login</button>
               </div>
             </div>
 
@@ -321,7 +327,10 @@ export default function DonationPage() {
                     🐄
                   </div>
                 </div>
-                <button className="mt-5 w-full rounded-xl bg-[#4e3625] py-4 text-4xl font-extrabold tracking-wide text-white hover:bg-[#3f2b1d] transition">
+                <button
+                  onClick={openDonationFlow}
+                  className="mt-5 w-full rounded-xl bg-[#4e3625] py-4 text-4xl font-extrabold tracking-wide text-white hover:bg-[#3f2b1d] transition"
+                >
                   DONATE NOW
                 </button>
               </div>
@@ -382,7 +391,10 @@ export default function DonationPage() {
               <div className="flex flex-wrap items-center justify-between gap-8 mt-12">
 
                 {/* Detail Link */}
-                <button className="flex items-center gap-2 text-[#00695c] text-sm md:text-base font-medium hover:text-[#c97d00] transition">
+                <button
+                  onClick={() => router.push("/objectives/gau-raksha")}
+                  className="flex items-center gap-2 text-[#00695c] text-sm md:text-base font-medium hover:text-[#c97d00] transition"
+                >
 
                   Go to Detail
 
@@ -458,7 +470,10 @@ export default function DonationPage() {
               <div className="flex flex-wrap items-center justify-between gap-8 mt-12">
 
                 {/* Detail Link */}
-                <button className="flex items-center gap-2 text-[#00695c] text-sm md:text-base font-medium hover:text-[#c97d00] transition">
+                <button
+                  onClick={() => router.push("/objectives/gau-ambulance")}
+                  className="flex items-center gap-2 text-[#00695c] text-sm md:text-base font-medium hover:text-[#c97d00] transition"
+                >
 
                   Go to Detail
 
@@ -516,7 +531,10 @@ export default function DonationPage() {
         {/* BUTTONS */}
         <div className="flex items-center justify-between mt-8">
 
-          <button className="text-[#0d6b5c] text-sm md:text-base font-bold hover:text-[#f8b400] transition">
+          <button
+            onClick={() => router.push("/objectives/gau-ambulance")}
+            className="text-[#0d6b5c] text-sm md:text-base font-bold hover:text-[#f8b400] transition"
+          >
             Go to Detail →
           </button>
 
@@ -555,7 +573,10 @@ export default function DonationPage() {
         {/* BUTTONS */}
         <div className="flex items-center justify-between mt-8">
 
-          <button className="text-[#0d6b5c] text-sm md:text-base font-bold hover:text-[#f8b400] transition">
+          <button
+            onClick={() => router.push("/objectives/gau-raksha")}
+            className="text-[#0d6b5c] text-sm md:text-base font-bold hover:text-[#f8b400] transition"
+          >
             Go to Detail →
           </button>
 
@@ -594,7 +615,10 @@ export default function DonationPage() {
         {/* BUTTONS */}
         <div className="flex items-center justify-between mt-8">
 
-          <button className="text-[#0d6b5c] text-sm md:text-base font-bold hover:text-[#f8b400] transition">
+          <button
+            onClick={() => router.push("/objectives/cow-feeding")}
+            className="text-[#0d6b5c] text-sm md:text-base font-bold hover:text-[#f8b400] transition"
+          >
             Go to Detail →
           </button>
 
@@ -608,7 +632,10 @@ export default function DonationPage() {
   </div>
 </section>
       {/* ================= FLOATING TOP BUTTON ================= */}
-      <button className="fixed bottom-8 right-8 w-16 h-16 rounded-full border-2 border-[#00695c] bg-white text-[#00695c] text-3xl shadow-lg hover:scale-110 transition z-50">
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="fixed bottom-8 right-8 w-16 h-16 rounded-full border-2 border-[#00695c] bg-white text-[#00695c] text-3xl shadow-lg hover:scale-110 transition z-50"
+      >
         ↑
       </button>
     </main>

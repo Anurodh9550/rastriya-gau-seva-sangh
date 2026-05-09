@@ -13,6 +13,18 @@ import {
 
 import { useEffect, useState, type FormEvent } from "react";
 
+const REGISTRATION_STORAGE_KEY = "rgss_registered_users";
+
+type RegisteredUser = {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  role: string;
+  photoName: string;
+  registeredAt: string;
+};
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -63,6 +75,60 @@ export default function Header() {
 
   const handleAuthSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (authMode === "register") {
+      const formData = new FormData(event.currentTarget);
+      const fullName = String(formData.get("fullName") ?? "").trim();
+      const email = String(formData.get("email") ?? "").trim();
+      const phone = String(formData.get("phone") ?? "").trim();
+      const role = String(formData.get("role") ?? selectedRole).trim();
+      const photoFile = formData.get("photo");
+      const photoName = photoFile instanceof File ? photoFile.name : "";
+
+      if (!fullName || !email || !phone || !role) {
+        alert("Please fill all required registration fields.");
+        return;
+      }
+
+      const newRegistration: RegisteredUser = {
+        id: `RG-${Date.now()}`,
+        fullName,
+        email,
+        phone,
+        role,
+        photoName,
+        registeredAt: new Date().toISOString(),
+      };
+
+      const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000/api";
+
+      try {
+        void fetch(`${apiBaseUrl}/registrations/`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            full_name: fullName,
+            email,
+            phone,
+            role,
+            photo_name: photoName,
+            registered_at: newRegistration.registeredAt,
+          }),
+        }).catch(() => {
+          const existingRaw = window.localStorage.getItem(REGISTRATION_STORAGE_KEY);
+          const existing = existingRaw ? (JSON.parse(existingRaw) as RegisteredUser[]) : [];
+          const updated = [newRegistration, ...existing];
+          window.localStorage.setItem(REGISTRATION_STORAGE_KEY, JSON.stringify(updated));
+        });
+
+        window.dispatchEvent(new Event("rgss-registration-updated"));
+      } catch {
+        alert("Registration saved failed. Please try again.");
+        return;
+      }
+    }
+
     alert(authMode === "login" ? "Login request submitted." : "Registration request submitted.");
     setAuthModalOpen(false);
   };
@@ -87,12 +153,12 @@ export default function Header() {
           <div className="w-[1px] h-5 bg-white/40" />
           <div className="flex items-center gap-2">
             <Phone size={18} />
-            <span>+91-9211472800</span>
+            <span>+91-0000000000</span>
           </div>
           <div className="w-[1px] h-5 bg-white/40" />
           <div className="flex items-center gap-2">
             <Mail size={18} />
-            <span>rgsshq@gmail.com</span>
+            <span>---------.com</span>
           </div>
           <div className="w-[1px] h-5 bg-white/40" />
           <select className="bg-white text-black px-4 py-2 rounded-md outline-none text-sm font-medium">
@@ -134,7 +200,12 @@ export default function Header() {
             onMouseEnter={() => setOpen(true)}
             onMouseLeave={() => setOpen(false)}
           >
-            <button className="flex items-center gap-1 hover:text-orange-500 transition duration-300">
+            <button
+              type="button"
+              onClick={() => setOpen((prev) => !prev)}
+              aria-expanded={open}
+              className="flex items-center gap-1 hover:text-orange-500 transition duration-300"
+            >
               Our Objectives
               <ChevronDown size={17} className={`transition duration-300 ${open ? "rotate-180" : ""}`} />
             </button>
@@ -332,8 +403,10 @@ export default function Header() {
                   <label className="mb-1 block text-sm font-semibold text-[#222]">Full Name</label>
                   <input
                     type="text"
+                    name="fullName"
                     placeholder="Enter your full name"
                     className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)]"
+                    required={authMode === "register"}
                   />
                 </div>
               )}
@@ -342,8 +415,10 @@ export default function Header() {
                 <label className="mb-1 block text-sm font-semibold text-[#222]">Email</label>
                 <input
                   type="email"
+                  name="email"
                   placeholder="Enter your email"
                   className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)]"
+                  required
                 />
               </div>
 
@@ -351,8 +426,10 @@ export default function Header() {
                 <label className="mb-1 block text-sm font-semibold text-[#222]">Phone Number</label>
                 <input
                   type="tel"
+                  name="phone"
                   placeholder="Enter your phone number"
                   className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[var(--color-accent)]"
+                  required
                 />
               </div>
 
@@ -361,10 +438,12 @@ export default function Header() {
                   <label className="mb-1 block text-sm font-semibold text-[#222]">Selected Role</label>
                   <input
                     type="text"
+                    name="role"
                     value={selectedRole}
                     readOnly
                     placeholder="Choose role from register now button"
                     className="w-full rounded-xl border border-gray-200 bg-[#f8f8f8] px-4 py-3 text-sm outline-none"
+                    required={authMode === "register"}
                   />
                 </div>
               )}
@@ -374,6 +453,7 @@ export default function Header() {
                   <label className="mb-1 block text-sm font-semibold text-[#222]">Photo</label>
                   <input
                     type="file"
+                    name="photo"
                     accept="image/*"
                     className="w-full rounded-xl border border-gray-200 bg-[#fafafa] px-4 py-3 text-sm outline-none file:mr-4 file:rounded-md file:border-0 file:bg-[var(--color-primary)] file:px-3 file:py-2 file:text-white"
                   />

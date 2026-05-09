@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import {
   ShieldCheck,
   HeartHandshake,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 
 export default function BecomeGaurakshakPage() {
+  const router = useRouter();
   return (
     <main className="bg-[#f8f5ef] overflow-hidden">
 
@@ -53,6 +55,7 @@ export default function BecomeGaurakshakPage() {
 
           <motion.button
             whileHover={{ scale: 1.08 }}
+            onClick={() => router.push("/contact")}
             className="mt-10 bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-5 rounded-full text-lg font-bold shadow-2xl"
           >
             Join The Mission
@@ -277,7 +280,10 @@ export default function BecomeGaurakshakPage() {
             compassion, protection, and service for Gau Mata.
           </p>
 
-          <button className="mt-10 bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-5 rounded-full text-xl font-bold shadow-2xl inline-flex items-center gap-3">
+          <button
+            onClick={() => router.push("/contact")}
+            className="mt-10 bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-5 rounded-full text-xl font-bold shadow-2xl inline-flex items-center gap-3"
+          >
             Become Volunteer
             <ArrowRight size={24} />
           </button>

@@ -56,7 +56,7 @@ export default function GauRakshaMissionPage() {
 
         {/* Background Image */}
         <Image
-          src="/bgp2.png"
+          src="/bgrr.png"
           alt="Gau Raksha"
           fill
           priority

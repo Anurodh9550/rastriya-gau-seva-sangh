@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import {
   CalendarDays,
   ArrowRight,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 
 export default function BlogPage() {
+  const router = useRouter();
 
   const blogs = [
     {
@@ -247,7 +249,10 @@ export default function BlogPage() {
               className="w-full md:w-[420px] px-7 py-5 rounded-full outline-none text-lg"
             />
 
-            <button className="bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-5 rounded-full text-lg font-bold shadow-xl">
+            <button
+              onClick={() => router.push("/contact")}
+              className="bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-5 rounded-full text-lg font-bold shadow-xl"
+            >
               Subscribe Now
             </button>
           </div>

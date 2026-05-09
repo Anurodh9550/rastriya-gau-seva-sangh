@@ -4,6 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default function DonationPaymentPage() {
+  const openLoginModal = () => {
+    window.dispatchEvent(new Event("open-auth-register"));
+  };
   return (
     <main className="bg-[#f5f5f5] px-6 py-10">
       <section className="mx-auto grid max-w-7xl grid-cols-1 overflow-hidden border border-[#ded7ca] bg-[#f8f8f8] shadow-[0_12px_30px_rgba(0,0,0,0.1)] lg:grid-cols-2">
@@ -28,7 +31,7 @@ export default function DonationPaymentPage() {
           </div>
 
           <div className="mt-5 rounded-sm bg-[#0f7f72] px-4 py-2 text-sm text-white">
-            Returning donor? <button className="underline underline-offset-2">Click here to login</button>
+            Returning donor? <button onClick={openLoginModal} className="underline underline-offset-2">Click here to login</button>
           </div>
 
           <h3 className="mt-5 text-5xl font-bold text-[#1c1c1c]">Your Donation</h3>
@@ -67,7 +70,10 @@ export default function DonationPaymentPage() {
               in our privacy policy.
             </div>
             <div className="px-4 pb-4">
-              <button className="w-full bg-[#6f49b5] hover:bg-[#5d3ca0] text-white py-3 text-lg font-semibold transition">
+              <button
+                onClick={() => alert("Payment gateway will be connected soon.")}
+                className="w-full bg-[#6f49b5] hover:bg-[#5d3ca0] text-white py-3 text-lg font-semibold transition"
+              >
                 Proceed to Payment
               </button>
             </div>
@@ -88,7 +94,12 @@ export default function DonationPaymentPage() {
             <div className="mt-5 flex justify-center">
               <div className="h-24 w-24 rounded-full border-4 border-[#5c4430] flex items-center justify-center text-4xl text-[#5c4430]">🐄</div>
             </div>
-            <button className="mt-5 w-full rounded-xl bg-[#4e3625] py-4 text-4xl font-extrabold tracking-wide text-white">DONATE NOW</button>
+            <button
+              onClick={() => alert("Payment gateway will be connected soon.")}
+              className="mt-5 w-full rounded-xl bg-[#4e3625] py-4 text-4xl font-extrabold tracking-wide text-white"
+            >
+              DONATE NOW
+            </button>
           </div>
         </div>
       </section>

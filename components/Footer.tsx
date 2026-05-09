@@ -60,7 +60,7 @@ export default function Footer() {
             <h3 className="text-2xl font-extrabold text-white">Quick Links</h3>
             <div className="mt-5 h-[3px] w-20 rounded-full bg-[var(--color-accent)]"></div>
             <ul className="mt-6 space-y-4">
-              {quickLinks.map((item, index) => (
+              {quickLinks.map((item) => (
                 <motion.li
                   key={item.href}
                   whileHover={{ x: 10 }}
@@ -82,7 +82,7 @@ export default function Footer() {
             <h3 className="text-2xl font-extrabold text-white">Our Service</h3>
             <div className="mt-5 h-[3px] w-20 rounded-full bg-[var(--color-accent)]"></div>
             <ul className="mt-6 space-y-4">
-              {serviceLinks.map((item, index) => (
+              {serviceLinks.map((item) => (
                 <motion.li
                   key={item.href}
                   whileHover={{ x: 10 }}
@@ -112,7 +112,7 @@ export default function Footer() {
                 <div>
                   <p className="text-sm text-white/60">Call us any time:</p>
                   <a href="tel:+918497000036" className="mt-1 block text-lg font-bold text-white hover:text-[var(--color-accent)] transition">
-                    +918497000036
+                    +91000000000
                   </a>
                 </div>
               </div>
@@ -123,7 +123,7 @@ export default function Footer() {
                 <div>
                   <p className="text-sm text-white/60">Email us any time:</p>
                   <a href="mailto:info@rgsgs.com" className="mt-1 block text-lg font-bold text-white hover:text-[var(--color-accent)] transition">
-                    info@rgsgs.com
+                    .com
                   </a>
                 </div>
               </div>

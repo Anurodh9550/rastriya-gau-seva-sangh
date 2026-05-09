@@ -496,7 +496,7 @@ export default function AboutPage() {
 
             <p className="text-[#222] text-lg md:text-2xl font-medium">
               Join Rashtriya Gausevak Sangh Party today! Together,
-              let's create a better future for all.
+              let&apos;s create a better future for all.
             </p>
           </div>
 

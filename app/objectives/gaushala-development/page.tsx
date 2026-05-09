@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import {
   Home,
   HeartHandshake,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 
 export default function GaushalaDevelopmentPage() {
+  const router = useRouter();
   return (
     <main className="bg-[#f8f5ef] overflow-hidden">
 
@@ -19,7 +21,7 @@ export default function GaushalaDevelopmentPage() {
 
         {/* BG IMAGE */}
         <Image
-          src="/gaushala-hero.jpg"
+          src="/devopment.jpg"
           alt="Gaushala"
           fill
           priority
@@ -53,6 +55,7 @@ export default function GaushalaDevelopmentPage() {
 
           <motion.button
             whileHover={{ scale: 1.08 }}
+            onClick={() => router.push("/donations/amount")}
             className="mt-10 bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-5 rounded-full text-lg font-bold shadow-2xl"
           >
             Support Gaushala
@@ -72,7 +75,7 @@ export default function GaushalaDevelopmentPage() {
             transition={{ duration: 1 }}
           >
             <Image
-              src="/gaushala-about.jpg"
+              src="/dev.jpg"
               alt="about"
               width={700}
               height={700}
@@ -227,10 +230,10 @@ export default function GaushalaDevelopmentPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
 
             {[
-              "/gaushala1.jpg",
-              "/gaushala2.jpg",
-              "/gaushala3.jpg",
-              "/gaushala4.jpg",
+              "/cons4.jpg",
+              "/cons3.jpg",
+              "/cons2.jpg",
+              "/cons1.jpg",
             ].map((img, index) => (
 
               <motion.div
@@ -256,7 +259,7 @@ export default function GaushalaDevelopmentPage() {
 
         {/* BG */}
         <Image
-          src="/gaushala-cta.jpg"
+          src="/dvbg.jpg"
           alt="cta"
           fill
           className="object-cover"
@@ -278,7 +281,10 @@ export default function GaushalaDevelopmentPage() {
             spaces for cows.
           </p>
 
-          <button className="mt-10 bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-5 rounded-full text-xl font-bold shadow-2xl inline-flex items-center gap-3">
+          <button
+            onClick={() => router.push("/donations/amount")}
+            className="mt-10 bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-5 rounded-full text-xl font-bold shadow-2xl inline-flex items-center gap-3"
+          >
             Donate Now
             <ArrowRight size={24} />
           </button>

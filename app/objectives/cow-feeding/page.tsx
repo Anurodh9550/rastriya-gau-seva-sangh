@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import {
   Heart,
   HandHelping,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 
 export default function CowFeedingProgram() {
+  const router = useRouter();
   return (
     <main className="bg-[#f8f5ef] overflow-hidden">
 
@@ -18,7 +20,7 @@ export default function CowFeedingProgram() {
 
         {/* Background Image */}
         <Image
-          src="/feeding-hero.jpg"
+          src="/foodbg.jpg"
           alt="Cow Feeding"
           fill
           priority
@@ -52,6 +54,7 @@ export default function CowFeedingProgram() {
 
           <motion.button
             whileHover={{ scale: 1.08 }}
+            onClick={() => router.push("/donations/amount")}
             className="mt-10 bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-4 rounded-full text-lg font-bold shadow-2xl"
           >
             Donate For Feeding
@@ -71,7 +74,7 @@ export default function CowFeedingProgram() {
             transition={{ duration: 1 }}
           >
             <Image
-              src="/feeding-about.jpg"
+              src="/foodcard.jpg"
               alt="feeding"
               width={700}
               height={700}
@@ -185,10 +188,10 @@ export default function CowFeedingProgram() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
 
             {[
-              "/feed1.jpg",
-              "/feed2.jpg",
-              "/feed3.jpg",
-              "/feed4.jpg",
+              "/fooditem1.jpg",
+              "/fooditem2.jpg",
+              "/fooditem3.jpg",
+              "/fooditem4.jpg",
             ].map((img, index) => (
 
               <motion.div
@@ -213,7 +216,7 @@ export default function CowFeedingProgram() {
       <section className="relative py-28 overflow-hidden">
 
         <Image
-          src="/cta-bg.jpg"
+          src="/help.jpg"
           alt="cta"
           fill
           className="object-cover"
@@ -232,7 +235,10 @@ export default function CowFeedingProgram() {
             care, and hope to countless cows.
           </p>
 
-          <button className="mt-10 bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-5 rounded-full text-xl font-bold shadow-2xl inline-flex items-center gap-3">
+          <button
+            onClick={() => router.push("/donations/amount")}
+            className="mt-10 bg-yellow-500 hover:bg-yellow-600 transition text-white px-10 py-5 rounded-full text-xl font-bold shadow-2xl inline-flex items-center gap-3"
+          >
             Donate Now
             <ArrowRight size={24} />
           </button>
